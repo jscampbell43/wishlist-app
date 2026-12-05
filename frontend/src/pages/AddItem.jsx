@@ -98,43 +98,43 @@ function AddItem() {
 
 
   return (
-    <div className="flex-1 bg-gray-100 p-8">
+    <div className="flex-1 bg-[#3B3B3B] p-8">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold mb-6">Add Item</h1>
+        <h1 className="text-3xl font-bold mb-6 text-[#649ECE]">Add Item</h1>
 
         <Navigation />
 
         <button
           onClick={handleLogout}
-          className="bg-red-500 text-white font-bold py-2 px-4 rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 mb-6"
+          className="bg-[#B26B57] text-white font-bold py-2 px-4 rounded-md hover:bg-red-400 focus:outline-none focus:ring-2 focus:ring-red-500 mb-6"
         >
           Logout
         </button>
 
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-2xl font-semibold mb-4">Please enter item details</h2>
+        <div className="bg-[#FF8F33] rounded-lg shadow-md p-6">
+          <h2 className="text-2xl font-semibold mb-4 text-[#1F0E00]">Please enter item details</h2>
 
           {error && (
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            <div className="bg-[#B26B57] border border-red-400 text-red-800 px-4 py-3 rounded mb-4">
               {error}
             </div>
           )}
 
           {success && (
-            <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+            <div className="bg-[#20C543] border border-yellow-400 text-[#1F0E00] px-4 py-3 rounded mb-4">
               {success}
             </div>
           )}
 
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
-              <label htmlFor="name" className="block text-gray-700 font-bold mb-2">
+              <label htmlFor="name" className="block text-[#5C2A00] font-bold mb-2">
                 Name:
               </label>
               <input
                 type="text"
                 id="name"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B80BA]"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter item name"
@@ -142,12 +142,12 @@ function AddItem() {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="description" className="block text-gray-700 font-bold mb-2">
+              <label htmlFor="description" className="block text-[#5C2A00] font-bold mb-2">
                 Description (Optional):
               </label>
               <textarea
                 id="description"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B80BA]"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Enter item description"
@@ -156,13 +156,13 @@ function AddItem() {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="link" className="block text-gray-700 font-bold mb-2">
+              <label htmlFor="link" className="block text-[#5C2A00] font-bold mb-2">
                 Link to Item (Optional):
               </label>
               <input
                 type="text"
                 id="link"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B80BA]"
                 value={link}
                 onChange={(e) => setLink(e.target.value)}
                 placeholder="Enter item link"
@@ -170,13 +170,13 @@ function AddItem() {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="image" className="block text-gray-700 font-bold mb-2">
+              <label htmlFor="image" className="block text-[#5C2A00] font-bold mb-2">
                 Link to Image (Optional):
               </label>
               <input
                 type="text"
                 id="image"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B80BA]"
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
                 placeholder="Enter image URL"
@@ -184,13 +184,13 @@ function AddItem() {
             </div>
 
             <div className="mb-6">
-              <label htmlFor="list" className="block text-gray-700 font-bold mb-2">
+              <label htmlFor="list" className="block text-[#5C2A00] font-bold mb-2">
                 Name of the list:
               </label>
               <input
                 type="text"
                 id="list"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B80BA]"
                 value={list}
                 onChange={(e) => setList(e.target.value)}
                 placeholder="Enter list name"
@@ -199,7 +199,7 @@ function AddItem() {
 
             <button
               type="submit"
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-400"
+              className="w-full bg-[#3B80BA] text-[#E0E0E0] font-bold py-2 px-4 rounded-md hover:bg-[#649ECE] focus:outline-none focus:ring-2 focus:ring-[#3B80BA] disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-400"
               disabled={loading}
             >
               {loading ? 'Adding Item...' : 'Add Item'}

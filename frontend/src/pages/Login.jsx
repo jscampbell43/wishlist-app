@@ -89,31 +89,31 @@ function Login() {
   }
 
   return (
-    <div className="flex-1 flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-        <h1 className="text-2xl font-bold mb-6 text-center">Login</h1>
+    <div className="flex-1 flex items-center justify-center bg-[#3B3B3B]">
+      <div className="bg-[#FF8F33] p-8 rounded-lg shadow-md w-full max-w-md">
+        <h1 className="text-2xl font-bold mb-6 text-center text-[#1F0E00]">Login</h1>
 
         {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          <div className="bg-[#B26B57] border border-red-400 text-red-800 px-4 py-3 rounded mb-4">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+          <div className="bg-[#20C543] border border-yellow-400 text-[#1F0E00] px-4 py-3 rounded mb-4">
             {success}
           </div>
         )}
 
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label htmlFor="username" className="block text-gray-700 font-bold mb-2">
+            <label htmlFor="username" className="block text-[#5C2A00] font-bold mb-2">
               Username:
             </label>
             <input
               type="text"
               id="username"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B80BA]"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Enter username"
@@ -121,13 +121,13 @@ function Login() {
           </div>
 
           <div className="mb-6">
-            <label htmlFor="password" className="block text-gray-700 font-bold mb-2">
+            <label htmlFor="password" className="block text-[#5C2A00] font-bold mb-2">
               Password:
             </label>
             <input
               type="password"
               id="password"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B80BA]"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"
@@ -136,7 +136,7 @@ function Login() {
 
           <button
             type="submit"
-            className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-400"
+            className="w-full bg-[#3B80BA] text-[#E0E0E0] font-bold py-2 px-4 rounded-md hover:bg-[#649ECE] focus:outline-none focus:ring-2 focus:ring-[#3B80BA] disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-400"
             disabled={loading}
           >
             {loading ? 'Logging in...' : 'Login'}
@@ -144,9 +144,9 @@ function Login() {
         </form>
 
         <div className="text-center mt-4">
-          <p className="text-gray-600">
+          <p className="text-[#5C2A00]">
             Don't have an account?{' '}
-            <a href="/signup" className="text-blue-500 hover:text-blue-700">
+            <a href="/signup" className="text-[#3B80BA] hover:text-[#649ECE]">
               Sign up
             </a>
           </p>

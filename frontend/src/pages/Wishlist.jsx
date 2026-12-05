@@ -122,20 +122,20 @@ function Wishlist() {
   }
 
   return (
-    <div className="flex-1 bg-gray-100 p-8">
+    <div className="flex-1 bg-[#3B3B3B] p-8">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold mb-6">Wishlist</h1>
+        <h1 className="text-3xl font-bold mb-6 text-[#649ECE]">Wishlist</h1>
 
         <Navigation />
 
         <button
           onClick={handleLogout}
-          className="bg-red-500 text-white font-bold py-2 px-4 rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 mb-6"
+          className="bg-[#B26B57] text-white font-bold py-2 px-4 rounded-md hover:bg-red-400 focus:outline-none focus:ring-2 focus:ring-red-500 mb-6"
         >
           Logout
         </button>
 
-        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div className="bg-[#FF8F33] rounded-lg shadow-md p-6 mb-6">
           <div className="flex gap-4 mb-4">
             <input
               type="text"
@@ -146,7 +146,7 @@ function Wishlist() {
             />
             <button
               onClick={handleSearch}
-              className="bg-blue-500 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="bg-[#3B80BA] text-[#E0E0E0] font-bold py-2 px-4 rounded-md hover:bg-[#649ECE] focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               Search
             </button>
@@ -154,13 +154,13 @@ function Wishlist() {
         </div>
 
         {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+          <div className="bg-[#B26B57] border border-red-400 text-red-800 px-4 py-3 rounded mb-6">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+          <div className="bg-[#20C543] border border-yellow-400 text-[#1F0E00] px-4 py-3 rounded mb-4">
             {success}
           </div>
         )}
@@ -170,8 +170,8 @@ function Wishlist() {
             <p className="text-gray-600">Loading...</p>
           </div>
         ) : items.length === 0 ? (
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <p className="text-gray-600">
+          <div className="bg-[#FF8F33] rounded-lg shadow-md p-6">
+            <p className="text-[#1F0E00]">
               {searchTerm
                 ? "There don't seem to be any items in this list"
                 : "You don't appear to have any items, go add some!"}
@@ -180,48 +180,53 @@ function Wishlist() {
         ) : (
           <div className="flex flex-col gap-4">
             {items.map((item) => (
-              <div key={item.id} className="flex flex-col bg-white rounded-lg shadow-md p-6 w-full">
-                <p className="text-sm text-gray-500 mb-2">Item ID: {item.id}</p>
-                <h3 className="text-xl font-semibold mb-2 truncate">{item.name}</h3>
-                {item.link && (
-                  <p className="mb-2 truncate">
-                    Link:{' '}
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-500 hover:text-blue-700"
-                    >
-                      {item.link}
-                    </a>
-                  </p>
-                )}
-                {item.image && (
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="max-w-full h-auto mb-2 rounded"
-                  />
-                )}
-                <div className="h-12 overflow-y-auto overflow-x-auto text-gray-600 mb-2 break-words">
-                <p>{item.description}</p>
-                </div>
-                <p className="text-sm text-gray-500 truncate">List: {item.listName}</p>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => handleItemUpdate(item)}
-                    className="mr-4 bg-blue-500 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    disabled={loading}
-                  >
-                    {loading ? 'Updating...' : 'Update'}
-                  </button>
-                  <button
-                    onClick={() => handleItemDelete(item)}
-                    className="bg-red-500 text-white font-bold py-2 px-4 rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
-                    disabled={loading}
-                  >
-                    {loading ? 'Deleting...' : 'Delete'}
-                  </button>
+              <div key={item.id} className="flex flex-col bg-[#FF8F33] rounded-lg shadow-md p-6 w-full">
+                <h3 className="text-xl font-semibold mb-2 truncate text-[#5C2A00]">{item.name}</h3>
+                <div className="flex space-x-6">
+                  <div className="shrink-0 w-32">
+                  {item.image && (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="max-w-40 max-h-40 w-auto h-auto mb-2 rounded"
+                    />
+                  )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    {item.link && (
+                      <p className="mb-2 truncate text-[#1F0E00]">
+                        Link:{' '}
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-500 hover:text-blue-700"
+                        >
+                          {item.link}
+                        </a>
+                      </p>
+                    )}
+                    <div className="h-12 overflow-y-auto overflow-x-auto text-[#1F0E00] mb-2 break-words">
+                    <p>{item.description}</p>
+                    </div>
+                    <p className="text-sm text-[#1F0E00] truncate">List: {item.listName}</p>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => handleItemUpdate(item)}
+                        className="mr-4 bg-[#3B80BA] text-[#E0E0E0] font-bold py-2 px-4 rounded-md hover:bg-[#649ECE] focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        disabled={loading}
+                      >
+                        {loading ? 'Updating...' : 'Update'}
+                      </button>
+                      <button
+                        onClick={() => handleItemDelete(item)}
+                        className="bg-[#B26B57] text-white font-bold py-2 px-4 rounded-md hover:bg-red-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                        disabled={loading}
+                      >
+                        {loading ? 'Deleting...' : 'Delete'}
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             ))}

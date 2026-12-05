@@ -17,12 +17,12 @@ function Navigation() {
   const getLinkClass = (path) => {
     const isActive = location.pathname === path
     return isActive
-      ? 'text-blue-600 font-semibold hover:text-blue-800'
-      : 'text-gray-600 hover:text-gray-800'
+      ? 'text-[#3B80BA] font-semibold hover:text-[#649ECE]'
+      : 'text-[#5C2A00] hover:text-[#1F0E00]'
   }
 
   return (
-    <nav className="bg-white rounded-lg shadow-md p-4 mb-6">
+    <nav className="bg-[#FF8F33] rounded-lg shadow-md p-4 mb-6">
       <div className="flex space-x-6">
         <a href="/home" className={getLinkClass('/home')}>
           Home
